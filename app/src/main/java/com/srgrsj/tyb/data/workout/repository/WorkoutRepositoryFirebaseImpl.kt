@@ -2,6 +2,7 @@ package com.srgrsj.tyb.data.workout.repository
 
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.GenericTypeIndicator
+import com.srgrsj.tyb.data.USERS_NODE
 import com.srgrsj.tyb.data.user.AccountData
 import com.srgrsj.tyb.domain.workout.model.Workout
 import com.srgrsj.tyb.domain.workout.repository.WorkoutRepository
@@ -17,7 +18,7 @@ private const val FIELD_IN_FAV = "inFav"
 class WorkoutRepositoryFirebaseImpl
 @Inject constructor(databaseReference: DatabaseReference) : WorkoutRepository {
     private val workoutDatabaseReference =
-        databaseReference.child("users/${AccountData.ID}/workout")
+        databaseReference.child("$USERS_NODE/${AccountData.ID}/workout")
 
     override fun getWorkoutsLegacy(onComplete: ((List<Workout>?) -> Unit)?) {
         val t: GenericTypeIndicator<HashMap<String, Workout>> =

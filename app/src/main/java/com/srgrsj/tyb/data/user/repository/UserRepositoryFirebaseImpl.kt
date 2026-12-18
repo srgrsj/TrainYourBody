@@ -5,6 +5,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.srgrsj.tyb.domain.user.model.User
 import com.srgrsj.tyb.domain.user.repository.UserRepository
 import com.google.firebase.database.DatabaseReference
+import com.srgrsj.tyb.data.USERS_NODE
 import com.srgrsj.tyb.data.user.AccountData
 import com.srgrsj.tyb.util.Resource
 import dagger.Module
@@ -25,7 +26,7 @@ class UserRepositoryFirebaseImpl
 
 ) : UserRepository{
     private val userDatabaseReference =
-        databaseReference.child("users")
+        databaseReference.child(USERS_NODE)
 
     override suspend fun insertUser(user: User) {
         user.id.let { userDatabaseReference.child(it).setValue(user) }
