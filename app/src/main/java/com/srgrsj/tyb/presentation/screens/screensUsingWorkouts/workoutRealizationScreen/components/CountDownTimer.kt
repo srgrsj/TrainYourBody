@@ -25,6 +25,7 @@ import com.srgrsj.tyb.presentation.screens.screensUsingWorkouts.workoutRealizati
 import com.srgrsj.tyb.presentation.theme.Green
 import kotlinx.coroutines.delay
 
+private const val TICK_MILLIS = 100L
 
 @SuppressLint("UnrememberedMutableState")
 @Composable
@@ -51,8 +52,8 @@ fun CountDownTimer(
 
     LaunchedEffect(key1 = viewModel.isProgressStop) {
         while (timeLeft > 0 && !viewModel.isProgressStop) {
-            delay(100L)
-            timeLeft -= 100L
+            delay(TICK_MILLIS)
+            timeLeft -= TICK_MILLIS
             progress = timeLeft.toFloat() / totalTime.toFloat()
         }
 
