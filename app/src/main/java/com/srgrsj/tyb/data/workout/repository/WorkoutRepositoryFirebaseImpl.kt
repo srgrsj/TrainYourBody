@@ -17,10 +17,6 @@ class WorkoutRepositoryFirebaseImpl
     private val workoutDatabaseReference =
         databaseReference.child("users/${AccountData.ID}/workout")
 
-//    override suspend fun getWorkouts(): List<Workout> {
-//        return mutableListOf<Workout>()
-//    }
-
     override fun getWorkoutsLegacy(onComplete: ((List<Workout>?) -> Unit)?) {
         val t: GenericTypeIndicator<HashMap<String, Workout>> =
             object :
