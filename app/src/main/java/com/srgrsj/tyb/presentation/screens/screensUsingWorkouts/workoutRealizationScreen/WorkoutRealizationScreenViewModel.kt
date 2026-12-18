@@ -20,6 +20,7 @@ class WorkoutRealizationScreenViewModel @Inject constructor(
     var isProgressStop by mutableStateOf(true)
     var exerciseList: List<Exercise> by mutableStateOf(emptyList())
     var currentExerciseIndex by mutableStateOf(0)
+        private set
     var currentCircle by mutableStateOf(1)
     var currentRestCircle by mutableStateOf(1)
     var isInRest by mutableStateOf(false)
