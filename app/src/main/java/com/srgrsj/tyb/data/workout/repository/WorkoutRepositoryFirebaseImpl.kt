@@ -10,6 +10,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Inject
 
+private const val FIELD_IN_FAV = "inFav"
+
 @Module
 @InstallIn(SingletonComponent::class)
 class WorkoutRepositoryFirebaseImpl
@@ -34,7 +36,7 @@ class WorkoutRepositoryFirebaseImpl
 
     override suspend fun changeWorkoutFavState(workout: Workout) {
         val isInFavState = !workout.isInFav!!
-        workout.id?.let { workoutDatabaseReference.child(it).child("inFav").setValue(isInFavState) }
+        workout.id?.let { workoutDatabaseReference.child(it).child(FIELD_IN_FAV).setValue(isInFavState) }
     }
 
     override suspend fun deleteWorkout(workout: Workout) {
