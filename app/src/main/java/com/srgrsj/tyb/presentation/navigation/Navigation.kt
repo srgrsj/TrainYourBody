@@ -81,17 +81,6 @@ fun Navigation(
                 navHostController
             )
         }
-//        composable(NavConstants.GPT_GENERATOR) {
-//            GPTGeneratorScreen(
-//                { workout: Workout, type: WorkoutPreviewScreenType ->
-//                    navHostController.apply {
-//                        currentBackStackEntry?.savedStateHandle?.set("workout", workout)
-//                        currentBackStackEntry?.savedStateHandle?.set("type", type)
-//                        navigate(NavConstants.WORKOUT_PREVIEW)
-//                    }
-//                }
-//            )
-//        }
         composable(NavConstants.WORKOUT_PREVIEW) {
             WorkoutPreviewScreen(
                 navController = navHostController,
