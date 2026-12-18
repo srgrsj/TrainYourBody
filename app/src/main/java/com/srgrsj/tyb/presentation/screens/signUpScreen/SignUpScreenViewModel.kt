@@ -2,8 +2,6 @@ package com.srgrsj.tyb.presentation.screens.signUpScreen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.auth.ktx.auth
-import com.google.firebase.ktx.Firebase
 import com.srgrsj.tyb.data.user.AccountData
 import com.srgrsj.tyb.domain.user.model.User
 import com.srgrsj.tyb.domain.user.usecases.UserUseCase
@@ -39,9 +37,7 @@ class SignUpScreenViewModel @Inject constructor(
 
         }
 
-        AccountData.ID = Firebase.auth.currentUser?.uid
-        AccountData.EMAIL = Firebase.auth.currentUser?.email
-
+        AccountData.refreshCurrentUser()
 
         userUseCase.addUserUseCase.invoke(
             User(

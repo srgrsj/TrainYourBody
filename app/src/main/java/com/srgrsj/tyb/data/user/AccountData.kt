@@ -8,4 +8,9 @@ object AccountData {
     var ACCOUNT_AVATAR = R.drawable.gofman
     var EMAIL = Firebase.auth.currentUser?.email
     var ID = Firebase.auth.currentUser?.uid
+
+    internal fun refreshCurrentUser() {
+        ID = Firebase.auth.currentUser?.uid
+        EMAIL = Firebase.auth.currentUser?.email
+    }
 }
