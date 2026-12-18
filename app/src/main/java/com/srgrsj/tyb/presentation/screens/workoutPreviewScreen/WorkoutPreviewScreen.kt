@@ -16,6 +16,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.srgrsj.tyb.domain.workout.model.Workout
+import com.srgrsj.tyb.presentation.navigation.NavConstants
 import com.srgrsj.tyb.presentation.screens.generatorsScreens.components.ExercisePreview
 import com.srgrsj.tyb.presentation.screens.workoutPreviewScreen.components.SaveSection
 import com.srgrsj.tyb.presentation.screens.workoutPreviewScreen.components.StartSection
@@ -38,7 +39,7 @@ fun WorkoutPreviewScreen(
     val type by remember {
         mutableStateOf(
             navController.previousBackStackEntry?.savedStateHandle?.get<WorkoutPreviewScreenType>(
-                "type"
+                NavConstants.KEY_PREVIEW_TYPE
             )
         )
     }

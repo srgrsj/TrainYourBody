@@ -37,7 +37,7 @@ fun Navigation(
                 { workout: Workout, type: WorkoutPreviewScreenType ->
                     navHostController.apply {
                         currentBackStackEntry?.savedStateHandle?.set("workout", workout)
-                        currentBackStackEntry?.savedStateHandle?.set("type", type)
+                        currentBackStackEntry?.savedStateHandle?.set(NavConstants.KEY_PREVIEW_TYPE, type)
                         navigate(NavConstants.WORKOUT_PREVIEW)
                     }
                 }
@@ -48,7 +48,7 @@ fun Navigation(
                 { workout: Workout, type: WorkoutPreviewScreenType ->
                     navHostController.apply {
                         currentBackStackEntry?.savedStateHandle?.set("workout", workout)
-                        currentBackStackEntry?.savedStateHandle?.set("type", type)
+                        currentBackStackEntry?.savedStateHandle?.set(NavConstants.KEY_PREVIEW_TYPE, type)
                         navigate(NavConstants.WORKOUT_PREVIEW)
                     }
                 }
@@ -98,7 +98,7 @@ fun Navigation(
             ) { workout: Workout, type: WorkoutPreviewScreenType ->
                 navHostController.apply {
                     currentBackStackEntry?.savedStateHandle?.set("workout", workout)
-                    currentBackStackEntry?.savedStateHandle?.set("type", type)
+                    currentBackStackEntry?.savedStateHandle?.set(NavConstants.KEY_PREVIEW_TYPE, type)
                     navigate(NavConstants.WORKOUT_PREVIEW)
                 }
             }
