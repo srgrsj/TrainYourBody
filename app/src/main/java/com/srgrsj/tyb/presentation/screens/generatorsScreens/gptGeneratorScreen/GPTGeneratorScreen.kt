@@ -224,7 +224,6 @@ fun GPTGeneratorScreen(
                         CircularProgressIndicator()
                     }
                 }
-//            Text(text = viewModel.gptResponse)
             }
         }
     }
