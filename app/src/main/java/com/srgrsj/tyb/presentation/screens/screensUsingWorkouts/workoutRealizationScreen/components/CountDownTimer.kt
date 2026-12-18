@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.srgrsj.tyb.R
 import com.srgrsj.tyb.presentation.screens.screensUsingWorkouts.workoutRealizationScreen.WorkoutRealizationScreenViewModel
 import com.srgrsj.tyb.presentation.theme.Green
+import com.srgrsj.tyb.util.DateTimeUtils
 import kotlinx.coroutines.delay
 
 private const val TICK_MILLIS = 100L
@@ -45,7 +46,7 @@ fun CountDownTimer(
             color = if (isRest) Color.Blue else Green
         )
         Text(
-            text = formatTime(timeLeft),
+            text = DateTimeUtils.formatDuration(timeLeft),
             fontWeight = FontWeight.Bold
         )
     }
@@ -63,11 +64,4 @@ fun CountDownTimer(
             viewModel.increaseCurrentRestCircle()
         }
     }
-}
-
-@Composable
-private fun formatTime(time: Long): String {
-    val seconds = (time / 1000) % 60
-    val minutes = (time / (1000 * 60)) % 60
-    return String.format("%02d:%02d", minutes, seconds)
 }
