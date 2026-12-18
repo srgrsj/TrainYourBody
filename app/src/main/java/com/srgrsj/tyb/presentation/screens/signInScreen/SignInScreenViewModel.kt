@@ -24,7 +24,7 @@ class SignInScreenViewModel @Inject constructor(
         userUseCase.userSignInUseCase(email, password).collect { result ->
             when (result) {
                 is Resource.Success -> {
-                    _signInState.send(SignInState(isSuccess = "Sign In Success"))
+                    _signInState.send(SignInState(successMessage = "Sign In Success"))
                 }
 
                 is Resource.Loading -> {
@@ -32,7 +32,7 @@ class SignInScreenViewModel @Inject constructor(
                 }
 
                 is Resource.Error -> {
-                    _signInState.send(SignInState(isError = result.message.toString()))
+                    _signInState.send(SignInState(errorMessage = result.message.toString()))
                 }
             }
 

@@ -159,10 +159,10 @@ fun SignInScreen(
                 }
 
 
-                LaunchedEffect(key1 = state.value?.isSuccess) {
+                LaunchedEffect(key1 = state.value?.successMessage) {
                     scope.launch {
-                        if (state.value?.isSuccess?.isNotEmpty() == true) {
-                            val success = state.value?.isSuccess
+                        if (state.value?.successMessage?.isNotEmpty() == true) {
+                            val success = state.value?.successMessage
 
                             Toast.makeText(context, "$success", Toast.LENGTH_LONG).show()
 
@@ -171,10 +171,10 @@ fun SignInScreen(
                     }
                 }
 
-                LaunchedEffect(key1 = state.value?.isError) {
+                LaunchedEffect(key1 = state.value?.errorMessage) {
                     scope.launch {
-                        if (state.value?.isError?.isNotEmpty() == true) {
-                            val error = state.value?.isError
+                        if (state.value?.errorMessage?.isNotEmpty() == true) {
+                            val error = state.value?.errorMessage
 
                             Toast.makeText(context, error, Toast.LENGTH_LONG).show()
 
