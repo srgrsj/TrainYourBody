@@ -135,7 +135,7 @@ fun AccountScreen(
                     Button(
                         onClick = {
                             scope.launch {
-                            viewModel.singOutUser()
+                            viewModel.signOutUser()
                             }
                             navigateToSignInScreen?.invoke()
                         },

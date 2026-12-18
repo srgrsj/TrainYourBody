@@ -13,7 +13,7 @@ class AccountScreenViewModel @Inject constructor(
     private val userUseCase: UserUseCase,
 
     ) : ViewModel() {
-    fun singOutUser() = viewModelScope.launch {
+    fun signOutUser() = viewModelScope.launch {
         userUseCase.userSignOutUseCase()
 
         AccountData.EMAIL = ""

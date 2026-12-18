@@ -9,5 +9,5 @@ interface UserRepository {
     suspend fun insertUser(user: User)
     fun loginUser(email: String, password: String): Flow<Resource<AuthResult>>
     fun registerUser(email: String, password: String): Flow<Resource<AuthResult>>
-    fun singOutUser()
+    fun signOutUser()
 }

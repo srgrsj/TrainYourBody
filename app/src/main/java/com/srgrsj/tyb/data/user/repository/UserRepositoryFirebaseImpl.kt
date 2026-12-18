@@ -51,7 +51,7 @@ class UserRepositoryFirebaseImpl
         }
     }
 
-    override fun singOutUser() {
+    override fun signOutUser() {
         firebaseAuth.signOut()
         AccountData.EMAIL = null
         AccountData.ID = null
