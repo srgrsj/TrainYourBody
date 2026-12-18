@@ -20,13 +20,13 @@ class WorkoutRepositoryFirebaseImpl
     private val workoutDatabaseReference =
         databaseReference.child("$USERS_NODE/${AccountData.ID}/workout")
 
-    override fun getWorkoutsLegacy(onComplete: ((List<Workout>?) -> Unit)?) {
+    override fun getWorkoutsLegacy(onComplete: (List<Workout>?) -> Unit) {
         val t: GenericTypeIndicator<HashMap<String, Workout>> =
             object :
                 GenericTypeIndicator<HashMap<String, Workout>>() {}
 
         workoutDatabaseReference.get().addOnSuccessListener { dataSnapshot ->
-            onComplete?.invoke(dataSnapshot.getValue(t)?.values?.toList())
+            onComplete(dataSnapshot.getValue(t)?.values?.toList())
         }
     }
 

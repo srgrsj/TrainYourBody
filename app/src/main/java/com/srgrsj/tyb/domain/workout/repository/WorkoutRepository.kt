@@ -4,7 +4,7 @@ import com.srgrsj.tyb.domain.workout.model.Workout
 
 interface WorkoutRepository {
 
-    fun getWorkoutsLegacy(onComplete: ((List<Workout>?) -> Unit)? = null)
+    fun getWorkoutsLegacy(onComplete: (List<Workout>?) -> Unit)
 
 //    suspend fun getFavWorkouts(): List<Workout>?
 
