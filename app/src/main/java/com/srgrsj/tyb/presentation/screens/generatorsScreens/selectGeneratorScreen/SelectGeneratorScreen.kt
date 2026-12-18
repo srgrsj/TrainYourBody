@@ -42,7 +42,7 @@ fun SelectGeneratorScreen(
     navController: NavController,
     navigateToWorkoutPreviewScreen: ((Workout, WorkoutPreviewScreenType) -> Unit)? = null,
 ) {
-    var switchStatus by remember {
+    var isGptSelected by remember {
         mutableStateOf(false)
     }
 
@@ -52,7 +52,7 @@ fun SelectGeneratorScreen(
             .background(MainBackground)
     ) {
         Box {
-            if (!switchStatus) {
+            if (!isGptSelected) {
                 GeneratorScreen({ navController.navigate(NavConstants.WORKOUTS) })
             } else {
                 GPTGeneratorScreen(navigateToWorkoutPreviewScreen)
@@ -81,10 +81,10 @@ fun SelectGeneratorScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(20))
                             .size(40.dp)
-                            .clickable { switchStatus = !switchStatus },
+                            .clickable { isGptSelected = !isGptSelected },
                         painter = painterResource(
                             id =
-                            if (switchStatus) R.drawable.bluegptlogo else R.drawable.graygptlogo
+                            if (isGptSelected) R.drawable.bluegptlogo else R.drawable.graygptlogo
                         ),
                         contentDescription = null
                     )
