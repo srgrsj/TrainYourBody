@@ -82,7 +82,7 @@ fun TimePicker(
     }
 }
 
-fun generateListOfNumbers(from: Int, to: Int): List<String> {
+private fun generateListOfNumbers(from: Int, to: Int): List<String> {
     val listOfNumbers = mutableListOf<String>()
     for (i in from..to) {
         listOfNumbers.add(i.toString())
