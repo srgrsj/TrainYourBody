@@ -90,7 +90,7 @@ private fun generateListOfNumbers(from: Int, to: Int): List<String> {
     return listOfNumbers
 }
 
-fun convertToMilliseconds(min: Int, sec: Int): Long {
+private fun convertToMilliseconds(min: Int, sec: Int): Long {
     val totalSeconds = min * 60 + sec
     return totalSeconds * 1000L
 }
