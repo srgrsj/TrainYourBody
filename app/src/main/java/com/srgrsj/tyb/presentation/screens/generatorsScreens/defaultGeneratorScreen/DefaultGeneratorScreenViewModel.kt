@@ -2,7 +2,6 @@ package com.srgrsj.tyb.presentation.screens.generatorsScreens.defaultGeneratorSc
 
 import androidx.lifecycle.viewModelScope
 import com.srgrsj.tyb.domain.exercise.model.Exercise
-import com.srgrsj.tyb.domain.exercise.usecase.ExerciseUseCase
 import com.srgrsj.tyb.domain.workout.usecases.WorkoutUseCase
 import com.srgrsj.tyb.presentation.screens.generatorsScreens.GeneratorsScreenViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,7 +13,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DefaultGeneratorScreenViewModel @Inject constructor(
-    private val exerciseUseCase: ExerciseUseCase,
     workoutUseCase: WorkoutUseCase
 ) : GeneratorsScreenViewModel(workoutUseCase) {
 
