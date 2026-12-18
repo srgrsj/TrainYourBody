@@ -8,15 +8,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.srgrsj.tyb.domain.workout.model.Workout
-import com.srgrsj.tyb.presentation.navigation.NavConstants
 import com.srgrsj.tyb.presentation.screens.generatorsScreens.components.ExercisePreview
 import com.srgrsj.tyb.presentation.screens.workoutPreviewScreen.components.SaveSection
 import com.srgrsj.tyb.presentation.screens.workoutPreviewScreen.components.StartSection
@@ -26,24 +22,11 @@ import com.srgrsj.tyb.presentation.theme.MainBackground
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
 fun WorkoutPreviewScreen(
-//    type: WorkoutPreviewScreenType,
     navController: NavController,
-    navigateToWorkoutRealizationScreen: ((Workout) -> Unit)? = null,
-
+    workout: Workout?,
+    type: WorkoutPreviewScreenType?,
+    navigateToWorkoutRealizationScreen: ((Workout) -> Unit)? = null
 ) {
-
-    val workout by remember {
-        mutableStateOf(navController.previousBackStackEntry?.savedStateHandle?.get<Workout>("workout"))
-    }
-
-    val type by remember {
-        mutableStateOf(
-            navController.previousBackStackEntry?.savedStateHandle?.get<WorkoutPreviewScreenType>(
-                NavConstants.KEY_PREVIEW_TYPE
-            )
-        )
-    }
-
     Scaffold(
 //        topBar = {
 //            TopAppBar(

@@ -3,6 +3,7 @@ package com.srgrsj.tyb.presentation.navigation
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -76,17 +77,28 @@ fun Navigation(
                 navigateToSignUpScreen = { navHostController.navigate(NavConstants.SIGN_UP) }
             )
         }
-        composable(NavConstants.WORKOUT_REALIZATION) {
+        composable(NavConstants.WORKOUT_REALIZATION) { entry ->
+            val workout = remember(entry) {
+                navHostController.previousBackStackEntry?.savedStateHandle?.get<Workout>("workout")
+            }
             WorkoutRealizationScreen(
-                navHostController
+                navigationController = navHostController,
+                workout = workout
             )
         }
-        composable(NavConstants.WORKOUT_PREVIEW) {
+        composable(NavConstants.WORKOUT_PREVIEW) { entry ->
+            val (workout, type) = remember(entry) {
+                val state = navHostController.previousBackStackEntry?.savedStateHandle
+                state?.get<Workout>("workout") to
+                    state?.get<WorkoutPreviewScreenType>(NavConstants.KEY_PREVIEW_TYPE)
+            }
             WorkoutPreviewScreen(
                 navController = navHostController,
-                { workout: Workout ->
+                workout = workout,
+                type = type,
+                navigateToWorkoutRealizationScreen = { selectedWorkout ->
                     navHostController.apply {
-                        currentBackStackEntry?.savedStateHandle?.set("workout", workout)
+                        currentBackStackEntry?.savedStateHandle?.set("workout", selectedWorkout)
                         navigate(NavConstants.WORKOUT_REALIZATION)
                     }
                 }

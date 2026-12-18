@@ -17,8 +17,6 @@ import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,12 +38,10 @@ import com.srgrsj.tyb.presentation.theme.Orange
 @Composable
 fun WorkoutRealizationScreen(
     navigationController: NavController,
+    workout: Workout?,
     viewModel: WorkoutRealizationScreenViewModel = hiltViewModel()
 ) {
-    val displayingWorkout = remember {
-        mutableStateOf(navigationController.previousBackStackEntry?.savedStateHandle?.get<Workout>("workout"))
-    }
-    val exerciseList = displayingWorkout.value?.exerciseList
+    val exerciseList = workout?.exerciseList
     val currentExercise = exerciseList?.getOrNull(viewModel.currentExerciseIndex)
 
     Scaffold(
@@ -56,7 +52,7 @@ fun WorkoutRealizationScreen(
 //                    .fillMaxWidth()
 //            ) {
 //                Text(
-//                    text = displayingWorkout.value?.title ?: "no data",
+//                    text = workout?.title ?: "no data",
 //                    style = AppTheme.typography.subtitle,
 //                    color = TopBarText,
 //                    modifier = Modifier
