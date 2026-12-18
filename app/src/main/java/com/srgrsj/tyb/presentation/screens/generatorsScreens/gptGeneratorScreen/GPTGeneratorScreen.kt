@@ -50,7 +50,7 @@ fun GPTGeneratorScreen(
         mutableStateOf("")
     }
 
-    val isWorkoutGenerate by viewModel.isWorkoutGenerate.collectAsState()
+    val isPreviewPending by viewModel.isPreviewPending.collectAsState()
     val generatedWorkout = viewModel.generatedWorkout.value
 
     var isInProgress by remember {
@@ -63,10 +63,10 @@ fun GPTGeneratorScreen(
     var isTextFieldsInError by remember { mutableStateOf(false) }
 
 
-    if (isWorkoutGenerate) {
+    if (isPreviewPending) {
         if (generatedWorkout != null && navigateToWorkoutPreviewScreen != null) {
             generatedWorkout.workoutGenerationType = WorkoutGenerationType.GPT
-            viewModel.setIsWorkoutGenerateFalse()
+            viewModel.clearPreviewPending()
             navigateToWorkoutPreviewScreen(generatedWorkout, WorkoutPreviewScreenType.SAVE)
         }
     }

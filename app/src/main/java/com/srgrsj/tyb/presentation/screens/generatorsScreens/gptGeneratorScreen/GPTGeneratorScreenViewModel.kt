@@ -59,7 +59,7 @@ class GPTGeneratorScreenViewModel @Inject constructor(
     private fun updateGeneratedWorkout(newValue: Workout) {
         _generatedWorkout.value = newValue
         println(_generatedWorkout.value)
-        setIsWorkoutGenerateTrue()
+        markPreviewPending()
     }
 
     @OptIn(BetaOpenAI::class)
@@ -107,15 +107,15 @@ class GPTGeneratorScreenViewModel @Inject constructor(
         }
     }
 
-    private val _isWorkoutGenerate = MutableStateFlow(false)
-    val isWorkoutGenerate: StateFlow<Boolean> =
-        _isWorkoutGenerate.asStateFlow()
+    private val _isPreviewPending = MutableStateFlow(false)
+    val isPreviewPending: StateFlow<Boolean> =
+        _isPreviewPending.asStateFlow()
 
-    private fun setIsWorkoutGenerateTrue() {
-        _isWorkoutGenerate.value = true
+    private fun markPreviewPending() {
+        _isPreviewPending.value = true
     }
 
-    fun setIsWorkoutGenerateFalse() {
-        _isWorkoutGenerate.value = false
+    fun clearPreviewPending() {
+        _isPreviewPending.value = false
     }
 }
