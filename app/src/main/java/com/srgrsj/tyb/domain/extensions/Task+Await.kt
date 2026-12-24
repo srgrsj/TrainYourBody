@@ -6,29 +6,24 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resumeWithException
 
 suspend fun <T> Task<T>.await(): T {
-    if (isComplete) {
-        val e = exception
-        return if (e == null) {
-            if (isCanceled) {
-                throw CancellationException(
-                    "Task $this was cancelled normally."
-                )
-            } else {
-                result
-            }
-        } else {
-            throw e
-        }
-    }
+    if (!isComplete) return awaitCompletion()
 
-    return suspendCancellableCoroutine { cont ->
+    val failure = exception
+    if (failure != null) throw failure
+    if (isCanceled) {
+        throw CancellationException("Task $this was cancelled normally.")
+    }
+    return result
+}
+
+private suspend fun <T> Task<T>.awaitCompletion(): T =
+    suspendCancellableCoroutine { continuation ->
         addOnCompleteListener {
-            val e = exception
-            if (e == null) {
-                cont.cancel()
+            val failure = exception
+            if (failure == null) {
+                continuation.cancel()
             } else {
-                cont.resumeWithException(e)
+                continuation.resumeWithException(failure)
             }
         }
     }
-}
