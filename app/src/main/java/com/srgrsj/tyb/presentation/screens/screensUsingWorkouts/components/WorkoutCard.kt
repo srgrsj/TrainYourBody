@@ -136,8 +136,7 @@ fun WorkoutCard(
                 ) {
                     IconButton(
                         onClick = {
-                            viewModel.workoutToDelete = workout
-                            viewModel.showDeleteWorkoutAlertDialog()
+                            viewModel.requestDeletion(workout)
                         },
                         modifier = Modifier.size(24.dp)
                     ) {

@@ -54,12 +54,7 @@ fun DeleteWorkoutAlertDialog(
         confirmButton = {
             Button(
                 modifier = Modifier.padding(4.dp),
-                onClick = {
-                    viewModel.deleteWorkout(workout = viewModel.workoutToDelete!!)
-//                    println(viewModel.workoutToDelete)
-                    viewModel.hideDeleteWorkoutAlertDialog()
-
-                },
+                onClick = viewModel::confirmDeletion,
                 colors = ButtonDefaults.buttonColors(
                     backgroundColor = MainBackground
                 )

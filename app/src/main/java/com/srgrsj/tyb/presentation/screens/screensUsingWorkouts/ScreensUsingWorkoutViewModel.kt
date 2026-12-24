@@ -17,7 +17,7 @@ import javax.inject.Inject
 open class ScreensUsingWorkoutViewModel @Inject constructor(
     private val workoutUseCase: WorkoutUseCase
 ) : ViewModel() {
-    var workoutToDelete: Workout? = null
+    private var workoutToDelete: Workout? = null
 
     private var _workoutList = MutableStateFlow(emptyList<Workout>())
     val workoutList: StateFlow<List<Workout>> = _workoutList.asStateFlow()
@@ -83,16 +83,19 @@ open class ScreensUsingWorkoutViewModel @Inject constructor(
         }
     }
 
-    fun deleteWorkout(workout: Workout) {
+    fun confirmDeletion() {
+        val workout = workoutToDelete!!
         deleteWorkoutFromRealtimeDatabase(workout = workout)
         deleteWorkoutFromWorkoutList(workout = workout)
+        hideDeleteWorkoutAlertDialog()
     }
 
 
     private val _showDeleteWorkoutDialog = MutableStateFlow(false)
     val showDeleteWorkoutDialog: StateFlow<Boolean> = _showDeleteWorkoutDialog.asStateFlow()
 
-    fun showDeleteWorkoutAlertDialog() {
+    fun requestDeletion(workout: Workout) {
+        workoutToDelete = workout
         _showDeleteWorkoutDialog.value = true
     }
 
