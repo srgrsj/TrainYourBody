@@ -1,6 +1,5 @@
 package com.srgrsj.tyb.presentation.screens.generatorsScreens.components
 
-import android.content.res.Resources
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
@@ -71,6 +70,25 @@ fun AddExerciseAlertDialog(
     var dropdownOpen: Boolean by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
+    fun validateRequiredFields(): Boolean {
+        val missingCircles = numberOfCircles.isEmpty()
+        val missingRepetitions = exerciseType == ExerciseType.REPETITION &&
+            numberOfRepetitions.isEmpty()
+
+        if (missingCircles) numberOfCirclesIsError = true
+        if (missingRepetitions) numberOfRepetitionsIsError = true
+        if (missingCircles || missingRepetitions) return false
+
+        numberOfCirclesIsError = false
+        when (exerciseType) {
+            ExerciseType.REPETITION -> numberOfRepetitionsIsError = false
+            ExerciseType.TIME -> {
+                durationOfOneCircleIsError = false
+                durationOfRestIsError = false
+            }
+        }
+        return true
+    }
 
     AlertDialog(
         modifier = Modifier
@@ -302,63 +320,30 @@ fun AddExerciseAlertDialog(
             Button(
                 modifier = Modifier.padding(4.dp),
                 onClick = {
-                    if (numberOfCircles.isEmpty()) {
-                        numberOfCirclesIsError = true
+                    if (!validateRequiredFields()) return@Button
+
+                    if (title.isEmpty()) {
+                        title = context.getString(R.string.no_name)
                     }
 
-                    if (exerciseType == ExerciseType.REPETITION) {
-                        if (numberOfRepetitions.isEmpty()) {
-                            numberOfRepetitionsIsError = true
-                        }
-
-                        if (numberOfRepetitions.isNotEmpty() && numberOfCircles.isNotEmpty()) {
-                            numberOfCirclesIsError = false
-                            numberOfRepetitionsIsError = false
-
-                            if (title.isEmpty()) {
-                                val resources: Resources = context.resources
-
-                                title = resources.getString(R.string.no_name)
-                            }
-
-                            viewModel.saveExerciseToExerciseList(
-                                Exercise(
-                                    title = title,
-                                    numberOfRepetitions = numberOfRepetitions.toInt(),
-                                    numberOfCircles = numberOfCircles.toInt(),
-                                    exerciseType = exerciseType
-                                )
-                            )
-
-                            viewModel.hideAddExerciseAlertDialog()
-                        }
-
-                    } else if (exerciseType == ExerciseType.TIME) {
-
-                        if (numberOfCircles.isNotEmpty()) {
-                            durationOfOneCircleIsError = false
-                            durationOfRestIsError = false
-                            numberOfCirclesIsError = false
-
-                            if (title.isEmpty()) {
-                                val resources: Resources = context.resources
-
-                                title = resources.getString(R.string.no_name)
-                            }
-
-                            viewModel.saveExerciseToExerciseList(
-                                Exercise(
-                                    title = title,
-                                    numberOfCircles = numberOfCircles.toInt(),
-                                    durationOfOneCircle = durationOfOneCircle.value,
-                                    durationOfRest = durationOfRest.value,
-                                    exerciseType = exerciseType
-                                )
-                            )
-
-                            viewModel.hideAddExerciseAlertDialog()
-                        }
+                    val exercise = when (exerciseType) {
+                        ExerciseType.REPETITION -> Exercise(
+                            title = title,
+                            numberOfRepetitions = numberOfRepetitions.toInt(),
+                            numberOfCircles = numberOfCircles.toInt(),
+                            exerciseType = exerciseType
+                        )
+                        ExerciseType.TIME -> Exercise(
+                            title = title,
+                            numberOfCircles = numberOfCircles.toInt(),
+                            durationOfOneCircle = durationOfOneCircle.value,
+                            durationOfRest = durationOfRest.value,
+                            exerciseType = exerciseType
+                        )
                     }
+
+                    viewModel.saveExerciseToExerciseList(exercise)
+                    viewModel.hideAddExerciseAlertDialog()
                 },
                 colors = ButtonDefaults.buttonColors(
                     backgroundColor = MainBackground
