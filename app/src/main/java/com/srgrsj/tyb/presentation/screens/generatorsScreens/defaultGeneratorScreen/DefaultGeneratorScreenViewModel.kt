@@ -2,6 +2,7 @@ package com.srgrsj.tyb.presentation.screens.generatorsScreens.defaultGeneratorSc
 
 import androidx.lifecycle.viewModelScope
 import com.srgrsj.tyb.domain.exercise.model.Exercise
+import com.srgrsj.tyb.domain.workout.model.Workout
 import com.srgrsj.tyb.domain.workout.usecases.WorkoutUseCase
 import com.srgrsj.tyb.presentation.screens.generatorsScreens.GeneratorsScreenViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -51,6 +52,12 @@ class DefaultGeneratorScreenViewModel @Inject constructor(
     //Workout
     private val _showSaveWorkoutDialog = MutableStateFlow(false)
     val showSaveWorkoutDialog: StateFlow<Boolean> = _showSaveWorkoutDialog.asStateFlow()
+
+    fun saveCurrentWorkout(title: String) {
+        val workout = Workout(title = title, exerciseList = exerciseList.value)
+        saveWorkoutToRealtimeDatabase(workout)
+        hideSaveWorkoutAlertDialog()
+    }
 
     fun showSaveWorkoutAlertDialog() {
         _showSaveWorkoutDialog.value = true

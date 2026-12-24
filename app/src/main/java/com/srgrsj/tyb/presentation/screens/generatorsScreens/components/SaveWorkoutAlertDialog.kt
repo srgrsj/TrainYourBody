@@ -25,7 +25,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.srgrsj.tyb.domain.workout.model.Workout
 import com.srgrsj.tyb.presentation.screens.generatorsScreens.defaultGeneratorScreen.DefaultGeneratorScreenViewModel
 import com.srgrsj.tyb.presentation.theme.AlphaWhiteColor
 import com.srgrsj.tyb.presentation.theme.AppTheme
@@ -90,18 +89,8 @@ fun SaveWorkoutAlertDialog(
                         title = context.resources.getString(R.string.no_name)
                     }
 
-                    viewModel.saveWorkoutToRealtimeDatabase(
-                        Workout(
-                            title = title,
-                            exerciseList = viewModel.exerciseList.value
-                        )
-                    )
-
-                    viewModel.hideSaveWorkoutAlertDialog()
-
+                    viewModel.saveCurrentWorkout(title)
                     navigateToWorkoutScreen?.invoke()
-
-
                 },
                 colors = ButtonDefaults.buttonColors(
                     backgroundColor = MainBackground
