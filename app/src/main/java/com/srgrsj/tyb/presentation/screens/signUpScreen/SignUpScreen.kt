@@ -28,29 +28,19 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.srgrsj.tyb.R
 import com.srgrsj.tyb.presentation.theme.*
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun SignUpScreen(
     navigateToWorkoutsScreen: (() -> Unit)? = null,
     navigateToSingInScreen: (() -> Unit)? = null,
     viewModel: SignUpScreenViewModel = hiltViewModel()
 ) {
-    var userEmail by remember { mutableStateOf("") }
-    var userPassword by remember { mutableStateOf("") }
     val state = viewModel.signUpState.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val keyboardController = LocalSoftwareKeyboardController.current
-
-    var repeatUserPassword by remember { mutableStateOf("") }
-    var isError by remember { mutableStateOf(false) }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var eyeIconColor by remember { mutableStateOf(AlphaWhiteColor) }
-
 
     Scaffold(
 //        topBar = {
@@ -82,154 +72,15 @@ fun SignUpScreen(
                     .fillMaxSize()
             ) {
                 Image(
-                    modifier = Modifier.
-                    padding(bottom = 50.dp),
+                    modifier = Modifier.padding(bottom = 50.dp),
                     painter = painterResource(id = R.drawable.train_your_body),
                     contentDescription = null
                 )
 
-                TextField(
-                    value = userEmail,
-                    onValueChange = { userEmail = it },
-                    textStyle = AppTheme.typography.textFieldStyle,
-                    label = {
-                        Text(
-                            text = "Email",
-                            style = AppTheme.typography.text16sp,
-                            color = AlphaWhiteColor
-                        )
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                TextField(
-                    value = userPassword,
-                    onValueChange = { userPassword = it },
-                    isError = isError,
-                    textStyle = AppTheme.typography.textFieldStyle,
-                    visualTransformation = if (passwordVisible) {
-                        VisualTransformation.None
-                    } else {
-                        PasswordVisualTransformation()
-                    },
-                    trailingIcon = {
-                        Icon(
-                            painter = painterResource(
-                                id = R.drawable.baseline_eye_24
-                            ),
-                            contentDescription = "",
-                            tint = eyeIconColor,
-                            modifier = Modifier
-                                .clickable {
-                                    eyeIconColor = if (eyeIconColor == AlphaWhiteColor) {
-                                        Red
-                                    } else {
-                                        AlphaWhiteColor
-                                    }
-                                    passwordVisible = !passwordVisible
-                                }
-                        )
-                    },
-                    label = {
-                        Text(
-                            text = stringResource(id = R.string.enter_password),
-                            style = AppTheme.typography.text16sp,
-                            color = AlphaWhiteColor
-                        )
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                TextField(
-                    value = repeatUserPassword,
-                    onValueChange = { repeatUserPassword = it },
-                    isError = isError,
-                    textStyle = AppTheme.typography.textFieldStyle,
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    label = {
-                        Text(
-                            text = stringResource(id = R.string.repeat_password),
-                            style = AppTheme.typography.text16sp,
-                            color = AlphaWhiteColor
-                        )
-                    },
-                    trailingIcon = {
-                        Icon(
-                            painter = painterResource(id = R.drawable.baseline_eye_24),
-                            contentDescription = "",
-                            tint = eyeIconColor,
-                            modifier = Modifier
-                                .clickable {
-                                    eyeIconColor = if (eyeIconColor == AlphaWhiteColor) {
-                                        Red
-                                    } else {
-                                        AlphaWhiteColor
-                                    }
-                                    passwordVisible = !passwordVisible
-                                }
-                        )
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-
-
-                Button(
-                    onClick = {
-                        if (userPassword != repeatUserPassword) {
-                            Toast.makeText(
-                                context,
-                                R.string.passwords_do_not_match,
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        } else {
-                            isError = false
-                            keyboardController?.hide()
-                            scope.launch {
-                                viewModel.registerUser(
-                                    email = userEmail,
-                                    password = userPassword
-                                )
-                            }
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(Red)
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.sign_up),
-                        style = AppTheme.typography.text16sp
-                    )
+                SignUpForm(scope) { email, password ->
+                    viewModel.registerUser(email, password)
                 }
-
-                LaunchedEffect(key1 = state.value?.successMessage) {
-                    scope.launch {
-                        if (state.value?.successMessage?.isNotEmpty() == true) {
-                            val success = state.value?.successMessage
-
-                            Toast.makeText(context, "$success", Toast.LENGTH_LONG).show()
-
-
-                            navigateToWorkoutsScreen?.invoke()
-                        }
-                    }
-                }
-
-                LaunchedEffect(key1 = state.value?.errorMessage) {
-                    scope.launch {
-                        if (state.value?.errorMessage?.isNotEmpty() == true) {
-                            val error = state.value?.errorMessage
-
-                            Toast.makeText(context, error, Toast.LENGTH_LONG).show()
-
-                        }
-                    }
-                }
+                SignUpResultEffects(state, scope, navigateToWorkoutsScreen)
 
                 Row(
                     modifier = Modifier
@@ -241,35 +92,182 @@ fun SignUpScreen(
                     }
                 }
 
-                var selected by remember { mutableStateOf(false) }
-                val scale = animateFloatAsState(if (selected) 1.1f else 1.0f)
-
-                TextButton(
-                    onClick = {
-                        navigateToSingInScreen?.invoke()
-                    },
-                    modifier = Modifier
-                        .scale(scale.value)
-                        .pointerInteropFilter {
-                            when (it.action) {
-                                MotionEvent.ACTION_DOWN -> {
-                                    navigateToSingInScreen?.invoke()
-                                    selected = true
-                                }
-
-                                MotionEvent.ACTION_UP -> selected = false
-                            }
-                            true
-                        }
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.already_account),
-                        style = AppTheme.typography.miniText,
-                        color = AlphaWhiteColor,
-                        textDecoration = TextDecoration.Underline,
-                    )
-                }
+                SignInLink(navigateToSingInScreen)
             }
         }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun SignUpForm(
+    scope: CoroutineScope,
+    onRegister: (String, String) -> Unit
+) {
+    val context = LocalContext.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    var userEmail by remember { mutableStateOf("") }
+    var userPassword by remember { mutableStateOf("") }
+    var repeatUserPassword by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
+    val toggleVisibility = { passwordVisible = !passwordVisible }
+
+    TextField(
+        value = userEmail,
+        onValueChange = { userEmail = it },
+        textStyle = AppTheme.typography.textFieldStyle,
+        label = {
+            Text(
+                text = "Email",
+                style = AppTheme.typography.text16sp,
+                color = AlphaWhiteColor
+            )
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    SignUpPasswordField(
+        value = userPassword,
+        onValueChange = { userPassword = it },
+        label = stringResource(R.string.enter_password),
+        passwordVisible = passwordVisible,
+        onToggleVisibility = toggleVisibility
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    SignUpPasswordField(
+        value = repeatUserPassword,
+        onValueChange = { repeatUserPassword = it },
+        label = stringResource(R.string.repeat_password),
+        passwordVisible = passwordVisible,
+        onToggleVisibility = toggleVisibility
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Button(
+        onClick = {
+            if (userPassword != repeatUserPassword) {
+                Toast.makeText(
+                    context,
+                    R.string.passwords_do_not_match,
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                keyboardController?.hide()
+                scope.launch {
+                    onRegister(userEmail, userPassword)
+                }
+            }
+        },
+        colors = ButtonDefaults.buttonColors(Red)
+    ) {
+        Text(
+            text = stringResource(id = R.string.sign_up),
+            style = AppTheme.typography.text16sp
+        )
+    }
+}
+
+@Composable
+private fun SignUpPasswordField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    passwordVisible: Boolean,
+    onToggleVisibility: () -> Unit
+) {
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        textStyle = AppTheme.typography.textFieldStyle,
+        visualTransformation = if (passwordVisible) {
+            VisualTransformation.None
+        } else {
+            PasswordVisualTransformation()
+        },
+        trailingIcon = {
+            Icon(
+                painter = painterResource(id = R.drawable.baseline_eye_24),
+                contentDescription = "",
+                tint = if (passwordVisible) Red else AlphaWhiteColor,
+                modifier = Modifier.clickable(onClick = onToggleVisibility)
+            )
+        },
+        label = {
+            Text(
+                text = label,
+                style = AppTheme.typography.text16sp,
+                color = AlphaWhiteColor
+            )
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+    )
+}
+
+@Composable
+private fun SignUpResultEffects(
+    state: State<SignUpState?>,
+    scope: CoroutineScope,
+    navigateToWorkoutsScreen: (() -> Unit)?
+) {
+    val context = LocalContext.current
+
+    LaunchedEffect(key1 = state.value?.successMessage) {
+        scope.launch {
+            if (state.value?.successMessage?.isNotEmpty() == true) {
+                val success = state.value?.successMessage
+
+                Toast.makeText(context, "$success", Toast.LENGTH_LONG).show()
+
+                navigateToWorkoutsScreen?.invoke()
+            }
+        }
+    }
+
+    LaunchedEffect(key1 = state.value?.errorMessage) {
+        scope.launch {
+            if (state.value?.errorMessage?.isNotEmpty() == true) {
+                val error = state.value?.errorMessage
+
+                Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun SignInLink(onSignIn: (() -> Unit)?) {
+    var selected by remember { mutableStateOf(false) }
+    val scale = animateFloatAsState(if (selected) 1.1f else 1.0f)
+
+    TextButton(
+        onClick = {
+            onSignIn?.invoke()
+        },
+        modifier = Modifier
+            .scale(scale.value)
+            .pointerInteropFilter {
+                when (it.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        onSignIn?.invoke()
+                        selected = true
+                    }
+
+                    MotionEvent.ACTION_UP -> selected = false
+                }
+                true
+            }
+    ) {
+        Text(
+            text = stringResource(id = R.string.already_account),
+            style = AppTheme.typography.miniText,
+            color = AlphaWhiteColor,
+            textDecoration = TextDecoration.Underline,
+        )
     }
 }
