@@ -76,19 +76,8 @@ class GPTGeneratorScreenViewModel @Inject constructor(
             )
 
             try {
-                val chatCompletionRequest = ChatCompletionRequest(
-                    model = ModelId("gpt-3.5-turbo"),
-                    messages = listOf(
-                        ChatMessage(
-                            role = ChatRole.User,
-                            content = gptQuery
-                        )
-                    )
-                )
-
-                val completion: ChatCompletion = openAI.chatCompletion(chatCompletionRequest)
-
-                val response = completion.choices.first().message?.content
+                val request = buildWorkoutRequest(gptQuery)
+                val response = openAI.chatCompletion(request).firstMessageContent()
 
                 gptResponse = response ?: ""
 
@@ -106,6 +95,18 @@ class GPTGeneratorScreenViewModel @Inject constructor(
             }
         }
     }
+
+    @OptIn(BetaOpenAI::class)
+    private fun buildWorkoutRequest(query: String): ChatCompletionRequest {
+        return ChatCompletionRequest(
+            model = ModelId("gpt-3.5-turbo"),
+            messages = listOf(ChatMessage(role = ChatRole.User, content = query))
+        )
+    }
+
+    @OptIn(BetaOpenAI::class)
+    private fun ChatCompletion.firstMessageContent(): String? =
+        choices.first().message?.content
 
     private val _isPreviewPending = MutableStateFlow(false)
     val isPreviewPending: StateFlow<Boolean> =
